@@ -24,7 +24,9 @@ docker exec kafka /opt/kafka_2.11-0.10.1.0/bin/kafka-topics.sh --create --zookee
 
 3. Test Producer and Consumer interaction with the created topic
 
-    - In the same terminal:
+In point 1, setting ADVERTISED_HOST=kafka (i.e to localhost) will make Kafka only work with consumers and producers started within its container. For this test to work we to use the IP address outputed by the command below and add it to the option --broker-list.
+
+  3.1 In the same terminal:
 ```
 docker inspect kafka | grep IPAddress
 
@@ -35,18 +37,18 @@ Output:
     "IPAddress": "172.17.0.2",
          "IPAddress": "172.17.0.2",
 ```
-  3.1 In a new terminal create a kafka producer(specify the IP address obtained above in the command):
+  3.2 In a new terminal create a kafka producer(specify the IP address obtained above in the command):
 
 ```
 docker run -it --rm --link kafka spotify/kafka /opt/kafka_2.11-0.10.1.0/bin/kafka-console-producer.sh --broker-list 172.17.0.2:9092 --topic testTopic
 ```
 
-  3.2 In another new terminal create a kafka consumer:
+  3.3 In another new terminal create a kafka consumer:
 
 ```
 docker run -it --rm --link kafka spotify/kafka /opt/kafka_2.11-0.10.1.0/bin/kafka-console-consumer.sh --bootstrap-server 172.17.0.2:9092 --topic testTopic --from-beginning
 ```
-  3.3 In the kafka producer terminal enter a word. In the kafka consumer terminal that word should appear.
+  3.4 In the kafka producer terminal enter a word. In the kafka consumer terminal that word should appear.
 
 4. List all topics
 
