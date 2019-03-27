@@ -4,6 +4,7 @@ In this project the packages used are the following:
 - MySQL connector v5.1.37
 - Apache Kafka (including Zookeeper) v1.0.1
 
+Excerpt from the pom.xml file:
 ```xml
 <!-- https://mvnrepository.com/artifact/org.json/json -->
 <dependency>
