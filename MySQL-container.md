@@ -22,11 +22,7 @@ mysql:
         - 3306:3306
 ```
 
-
-
-
-
-This way the only required commands are the following:
+This way the only required commands are the following (execute them in the same directory as the YAML file):
 - to start the docker container:
 ```
 docker-compose up -d 
