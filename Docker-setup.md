@@ -15,7 +15,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io
 sudo systemctl status docker
 ```
 
-To allow the use of docker commands without sudo, execute de command:
+To allow the use of docker commands without sudo, execute the command:
 ```
 sudo usermod -aG docker <login-username>
 ```
