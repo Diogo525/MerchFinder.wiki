@@ -1,5 +1,3 @@
-## MySQL connection
-
 To interact with the MySQL database we need an established MySQL connection for the project. To create a connection, we need the MySQL connector dependency and to follow these steps:
 
 1. Create a new connection
@@ -33,7 +31,5 @@ To interact with the MySQL database we need an established MySQL connection for 
 
 ![create_connection5_img](https://github.com/Diogo525/MerchFinder/blob/master/images/create_connection_5.png)
 
-## Using JPA
 
-from Java code, JPA is used. This interface allows for easy manipulation of relational databases or persistence data.
 
