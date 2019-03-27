@@ -24,7 +24,7 @@ docker exec kafka /opt/kafka_2.11-0.10.1.0/bin/kafka-topics.sh --create --zookee
 
 3. Test Producer and Consumer interaction with the created topic
 
-In point 1, setting ADVERTISED_HOST=kafka (i.e to localhost) will make Kafka only work with consumers and producers started within its container. For this test to work we need to use the IP address outputed by the command below and add it to the option --broker-list in 3.2 and 3.3.
+In point 1, setting ADVERTISED_HOST=kafka (i.e to localhost) will make Kafka only work with consumers and producers started within its container. For this test to work we need to use the IP address outputed by the command below and add it to the option --broker-list (in 3.2 and 3.3).
 
   3.1 In the same terminal:
 ```
