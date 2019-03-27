@@ -6,6 +6,11 @@ The port mappings are as follow:
 
 ## Configuring Kafka
 
+0. In  **/etc/hosts** add a new line that maps kafka to localhost:
+```
+127.0.0.1   kafka
+```
+
 1. Use docker run command to instantiate a Kafka container:
 
 ```
