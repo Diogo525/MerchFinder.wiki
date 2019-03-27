@@ -4,7 +4,7 @@ The port mappings are as follow:
   - "2181:2181" for Zookeeper
   - "9092:9092" for Kafka
 
-Configuring Kafka:
+## Configuring Kafka
 
 1. Use docker run command to instantiate a Kafka container:
 
@@ -61,6 +61,137 @@ docker exec -it kafka bash
 root@kafka:/opt/kafka_2.11-0.10.1.0/bin# ./kafka-topics.sh --delete --zookeeper localhost:2181 --topic testTopic
 ```
 
+## Java Consumer and Producer
 
+### Java Producer
+
+The Java Producer is implemented in the class EventProducer.java and it has to do two tasks:
+ - configure Kafka properties
+ - send string data to a specific topic and partition in the Kafka server, using producer records
+
+```java
+public class EventProducer 
+{
+    /**
+     * Declaration of the the singleton instance for this class.
+     * The application will only have one producer
+     */
+    private static EventProducer single_instance = null; 
+    
+    /**
+     * It's a persistent set of properties
+     */
+    private Properties properties;
+    
+    /**
+     * Kafka producer
+     */
+    private KafkaProducer kafkaProducer;
+    
+    /**
+     * constructor
+     */
+    public EventProducer ()
+    {      
+        this.properties = new Properties();
+        this.properties.put("bootstrap.servers", "172.17.0.2:9092");
+        this.properties.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer");
+        this.properties.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer");
+        this.kafkaProducer = new KafkaProducer(this.properties);
+    }
+    
+    /**
+     * Send event to the kafka cluster
+     * @param recordTopic
+     * @param recordPartition
+     * @param recordVaue 
+     */
+    public void storeEvent(String recordTopic, int recordPartition, String recordVaue){
+        
+        try{
+            // recordTopic = "merchUpdateTopic"
+            this.kafkaProducer.send(new ProducerRecord(recordTopic, Integer.toString(recordPartition), recordVaue));
+
+        }catch (Exception e){
+            e.printStackTrace();
+            this.kafkaProducer.close();
+        }
+    }
+    
+    /**
+     * static method to create and return an instance of this class
+     * @return EventProducer
+     */
+    public static EventProducer getInstance() 
+    { 
+        if (single_instance == null) 
+            single_instance = new EventProducer(); 
+  
+        return single_instance; 
+    } 
+}
+```
+
+The TimerSessionBean.java uses this class to send update messages to the Kafka Server with the line:
+
+```java
+producer.storeEvent("merchUpdateTopic", 1, "The search results for \""+ searchName + "\" were updated!");
+```
+
+### Java Producer
+
+The Java Producer is implemented in a separate Java project and it follows the same structure as the Java Consumer:
+ - configure Kafka properties
+ - subscribe to the same topic as the kafka producer 
+ - receive the producer records published by the Kafka producer and extract the information within
+
+```java
+public class Consumer {
+    
+    /**
+     * Kafka consumer instance
+     */
+    private KafkaConsumer kafkaConsumer;
+    
+    /**
+     * properties
+     */
+    private Properties properties;
+    
+    /**
+     * constructor
+     * @param topic 
+     */
+    public Consumer(String topic) {
+        
+        properties = new Properties();
+        properties.put("bootstrap.servers", "172.17.0.2:9092");
+        properties.put("key.deserializer", "org.apache.kafka.common.serialization.StringDeserializer");
+        properties.put("value.deserializer", "org.apache.kafka.common.serialization.StringDeserializer");
+        properties.put("group.id", "test-group");
+
+        this.kafkaConsumer = new KafkaConsumer<>(properties);
+        
+        kafkaConsumer.subscribe(Arrays.asList(topic));
+    }
+    
+    /**
+     * obtain the events stored in the kafka cluster
+     * @return ArrayList of the events retrieved
+     */
+    public ArrayList<String> consumeRecordsFromKafka()
+    {
+        ArrayList<String> recordsList = new ArrayList<>();
+        
+        ConsumerRecords<String, String> records = kafkaConsumer.poll(10);
+        for (ConsumerRecord record : records)
+        {
+            recordsList.add(String.valueOf(record.value()));
+        }
+        
+        return recordsList;
+    }    
+}
+```
 
 
