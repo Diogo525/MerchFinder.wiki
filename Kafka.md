@@ -30,17 +30,18 @@ Output:
     "IPAddress": "172.17.0.2",
          "IPAddress": "172.17.0.2",
 ```
-  3.1 In a new terminal (specify the IP address obtained above in the command):
+  3.1 In a new terminal create a kafka producer(specify the IP address obtained above in the command):
 
 ```
 docker run -it --rm --link kafka spotify/kafka /opt/kafka_2.11-0.10.1.0/bin/kafka-console-producer.sh --broker-list 172.17.0.2:9092 --topic testTopic
 ```
 
-  3.2 In another new terminal:
+  3.2 In another new terminal create a kafka consumer:
 
 ```
 docker run -it --rm --link kafka spotify/kafka /opt/kafka_2.11-0.10.1.0/bin/kafka-console-consumer.sh --bootstrap-server 172.17.0.2:9092 --topic testTopic --from-beginning
 ```
+  3.3 In the kafka producer terminal enter a word. In the kafka consumer terminal that word will appear.
 
 4. List all topics
 
