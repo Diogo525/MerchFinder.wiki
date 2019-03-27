@@ -20,5 +20,6 @@ The index.jsp is the entry point to the web application, so we need to specify i
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
+
 </web-app>
 ``` 
