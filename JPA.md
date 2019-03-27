@@ -16,7 +16,7 @@ To interact with the MySQL database we need an established MySQL connection for 
 
 3. Specify:
     - the name of the database to which this connection will be connected (the connection can only be connected to 1 database)
-    - the user created earlier
+    - the user created [earlier](https://github.com/Diogo525/MerchFinder/wiki)
     - test the connection
 
 ![create_connection3_img]
