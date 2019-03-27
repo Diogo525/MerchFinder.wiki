@@ -3,7 +3,6 @@
 [Home](https://github.com/Diogo525/MerchFinder/wiki)
 
 1. [Netbeans setup](https://github.com/Diogo525/MerchFinder/wiki/Netbeans-setup)
-
 2. [Docker setup](https://github.com/Diogo525/MerchFinder/wiki/Docker-setup)
 
 3. [MySQL container](https://github.com/Diogo525/MerchFinder/wiki/MySQL-container)
