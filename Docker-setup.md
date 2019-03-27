@@ -1,4 +1,4 @@
-Docker configuration in Ubuntu 16.04
+- Docker configuration in Ubuntu 16.04
 ```
 sudo apt-get update
 
@@ -15,15 +15,14 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io
 sudo systemctl status docker
 ```
 
-To allow the use of docker commands without sudo, execute the command:
+- To allow the use of docker commands without sudo, execute the command:
 ```
 sudo usermod -aG docker <login-username>
 ```
 
 Finally logout and login again into the user account.
 
-To test if the installation was successful, run:
-
+- To test if the installation was successful, run:
 ```
 docker run helloworld
 ```
