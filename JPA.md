@@ -31,9 +31,7 @@ To interact with the MySQL database we need an established MySQL connection for 
 
 5. Give a name to the connection
 
-![create_connection5_img]
-
-[create_connection5_img]: https://github.com/Diogo525/MerchFinder/blob/master/images/create_connection_5.png
+![create_connection5_img](https://github.com/Diogo525/MerchFinder/blob/master/images/create_connection_5.png)
 
 ## Using JPA
 
