@@ -14,6 +14,10 @@ chmod +x netbeans-8.2-javaee-linux.sh
 ./netbeans-8.2-javaee-linux.sh
 ```
 
+- The project was created using Maven for easy handling of dependencies. The project settings selected are the following:
 
+![project_settings_img]
+
+[project_settings_img]:https://github.com/Diogo525/MerchFinder/blob/master/images/project_settings.png
 
 
