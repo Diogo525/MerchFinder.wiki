@@ -1,4 +1,6 @@
-The JPA interface allows for easy manipulation of relational databases or persistence data. JPQL is the query language used in JPA to interact with JPA entity objects. It doesn't interact directly with database tables.
+The JPA interface allows for easy manipulation of relational databases or persistence data. 
+
+JPQL is the query language used in JPA to interact with JPA entity objects. It doesn't interact directly with database tables.
 
 ## Entity class
 
