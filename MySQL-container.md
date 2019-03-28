@@ -1,4 +1,4 @@
-To easily start up a MySQL container, a YAML (.yml) file will store its configurations:
+To easily start up a MySQL container, its configurations are stored in a YAML (.yml) file:
  
 ```yml
 # Name of the service (can be anything)
