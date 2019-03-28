@@ -35,11 +35,11 @@ docker-compose down
 
 ## Database configuration
 
-- To enter the MySQL container and perform actions in the database, the following command is used:
+- To go inside the MySQL container and perform actions in the database, the following command is used:
 ```
 docker exec -it mysql_container mysql -uroot -p
 ```
-After entering the root password, we can start enter SQL queries.
+After entering the root password, we can start entering SQL queries.
 ```sql
 SHOW databases;
 
