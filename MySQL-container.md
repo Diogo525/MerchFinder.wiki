@@ -1,4 +1,4 @@
-To easily start up a MySQL container, we create a YAML (.yml) file to have its configurations:
+To easily start up a MySQL container, a YAML (.yml) file will store its configurations:
  
 ```yml
 # Name of the service (can be anything)
@@ -22,13 +22,13 @@ mysql:
         - 3306:3306
 ```
 
-This way the only required commands are the following (execute them in the same directory as the YAML file):
-- to start the docker container:
+This way:
+- to start a docker container:
 ```
 docker-compose up -d 
 ```
 the -d option makes the container run in the background.
-- to stop the docker container:
+- to stop a docker container:
 ```
 docker-compose down
 ``` 
