@@ -24,5 +24,5 @@ Finally logout and login again into the user account.
 
 - To test if the installation was successful, run:
 ```
-docker run helloworld
+docker run hello-world
 ```
